@@ -1,3 +1,4 @@
+import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import pool from "./db";
 
@@ -18,4 +19,22 @@ export async function getAuthClient(request) {
   } catch {
     return null;
   }
+}
+
+export async function requireAdmin(request) {
+  const cliente = await getAuthClient(request);
+  if (!cliente) {
+    return {
+      errorResponse: NextResponse.json({ erro: "Não autorizado" }, { status: 401 }),
+    };
+  }
+  if (!cliente.is_admin) {
+    return {
+      errorResponse: NextResponse.json(
+        { erro: "Acesso restrito a administradores" },
+        { status: 403 }
+      ),
+    };
+  }
+  return { cliente };
 }

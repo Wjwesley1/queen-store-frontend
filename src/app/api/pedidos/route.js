@@ -35,7 +35,7 @@ export async function POST(request) {
     }
 
     const cartResult = await pool.query(
-      `SELECT c.produto_id, c.quantidade, p.nome, p.preco
+      `SELECT c.produto_id, c.quantidade, p.nome, p.preco, p.estoque
        FROM carrinho c
        JOIN produtos p ON p.id = c.produto_id
        WHERE c.sessao = $1
@@ -45,6 +45,17 @@ export async function POST(request) {
 
     if (cartResult.rows.length === 0) {
       return NextResponse.json({ erro: "Carrinho vazio" }, { status: 400 });
+    }
+
+    for (const item of cartResult.rows) {
+      if (Number(item.estoque) < Number(item.quantidade)) {
+        return NextResponse.json(
+          {
+            erro: `Estoque insuficiente para "${item.nome}". Disponível: ${item.estoque}.`,
+          },
+          { status: 400 }
+        );
+      }
     }
 
     const itens = cartResult.rows.map((item) => {

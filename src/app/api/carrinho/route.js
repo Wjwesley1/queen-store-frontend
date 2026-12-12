@@ -44,14 +44,17 @@ export async function POST(request) {
       return NextResponse.json({ erro: "Produto inválido" }, { status: 400 });
     }
 
-    const produtoId = parseInt(produto_id);
-    const qtd = parseInt(quantidade);
-    if (qtd < 1) {
+    const produtoId = Number(produto_id);
+    const qtd = Number(quantidade);
+    if (!Number.isInteger(produtoId) || produtoId < 1) {
+      return NextResponse.json({ erro: "Produto inválido" }, { status: 400 });
+    }
+    if (!Number.isInteger(qtd) || qtd < 1) {
       return NextResponse.json({ erro: "Quantidade inválida" }, { status: 400 });
     }
 
     const check = await pool.query(
-      "SELECT estoque, nome FROM produtos WHERE id = $1 FOR UPDATE",
+      "SELECT estoque, nome FROM produtos WHERE id = $1",
       [produtoId]
     );
     if (check.rows.length === 0) {
@@ -59,7 +62,13 @@ export async function POST(request) {
     }
 
     const produto = check.rows[0];
-    if (produto.estoque < qtd) {
+    const existente = await pool.query(
+      "SELECT quantidade FROM carrinho WHERE sessao = $1 AND produto_id = $2",
+      [sessionId, produtoId]
+    );
+    const qtdAtual = existente.rows[0]?.quantidade || 0;
+
+    if (produto.estoque < qtdAtual + qtd) {
       return NextResponse.json(
         { erro: "Estoque insuficiente", disponivel: produto.estoque },
         { status: 400 }
@@ -72,11 +81,6 @@ export async function POST(request) {
        ON CONFLICT (sessao, produto_id)
        DO UPDATE SET quantidade = carrinho.quantidade + EXCLUDED.quantidade`,
       [sessionId, produtoId, qtd]
-    );
-
-    await pool.query(
-      "UPDATE produtos SET estoque = estoque - $1 WHERE id = $2",
-      [qtd, produtoId]
     );
 
     return NextResponse.json({

@@ -18,7 +18,8 @@ async function limparItensComprados(sessionId, itens) {
 }
 
 export async function POST(request, { params }) {
-  const pedidoId = Number(params.id);
+  const { id } = await params;
+  const pedidoId = Number(id);
   if (!Number.isInteger(pedidoId) || pedidoId < 1) {
     return NextResponse.json({ erro: "Pedido inválido." }, { status: 400 });
   }
@@ -96,15 +97,40 @@ export async function POST(request, { params }) {
       });
     }
 
-    const updateResult = await pool.query(
-      `UPDATE pedidos
-       SET status = 'pago'
-       WHERE id = $1 AND status = 'pendente'
-       RETURNING id`,
-      [pedidoId]
-    );
+    const client = await pool.connect();
+    let pagoAgora = false;
+    try {
+      await client.query("BEGIN");
+      const updateResult = await client.query(
+        `UPDATE pedidos
+         SET status = 'pago'
+         WHERE id = $1 AND status = 'pendente'
+         RETURNING id`,
+        [pedidoId]
+      );
 
-    if (updateResult.rowCount > 0) {
+      if (updateResult.rowCount > 0) {
+        pagoAgora = true;
+        for (const item of itensPedido) {
+          const prodId = Number(item.produto_id);
+          const qtd = Number(item.quantidade);
+          if (Number.isInteger(prodId) && prodId > 0 && Number.isInteger(qtd) && qtd > 0) {
+            await client.query(
+              "UPDATE produtos SET estoque = GREATEST(estoque - $1, 0) WHERE id = $2",
+              [qtd, prodId]
+            );
+          }
+        }
+      }
+      await client.query("COMMIT");
+    } catch (txError) {
+      await client.query("ROLLBACK");
+      throw txError;
+    } finally {
+      client.release();
+    }
+
+    if (pagoAgora) {
       if (pedido.cliente_email?.includes("@")) {
         try {
           await enviarEmail(
