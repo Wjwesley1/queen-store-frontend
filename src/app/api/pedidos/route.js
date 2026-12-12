@@ -95,6 +95,9 @@ export async function POST(request) {
     const orderNsu = `queen-${pedidoId}`;
     const redirectUrl = new URL("/pagamento/retorno", siteOrigin);
     redirectUrl.searchParams.set("pedido_id", String(pedidoId));
+    const webhookUrl = siteOrigin.startsWith("https://")
+      ? new URL("/api/webhooks/infinitepay", siteOrigin).toString()
+      : null;
 
     let checkoutResponse;
     try {
@@ -107,6 +110,7 @@ export async function POST(request) {
             handle,
             order_nsu: orderNsu,
             redirect_url: redirectUrl.toString(),
+            ...(webhookUrl ? { webhook_url: webhookUrl } : {}),
             items: itens.map((item) => ({
               quantity: item.quantidade,
               price: item.preco_centavos,
