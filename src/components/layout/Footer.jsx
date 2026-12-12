@@ -7,72 +7,74 @@ export default function Footer() {
   if (isAdminRoute) return null;
 
   return (
-    <footer className="bg-[#0F1B3F] text-white py-12 sm:py-16 border-t border-white/5">
-      <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 sm:gap-12 mb-10 sm:mb-12">
-          {/* SOBRE A MARCA */}
+    <footer className="bg-canvas text-cream border-t border-dashed border-cork-border py-16 px-6 font-display">
+      <div className="container mx-auto max-w-6xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12 mb-16">
+          {/* IDENTIDADE / ATELIER */}
           <div>
             <div className="mb-4">
-              <span className="text-2xl font-black tracking-tight">QUEEN</span>
-              <span className="block text-xs font-bold text-pink-400 tracking-[0.3em] uppercase">
-                Store
+              <span className="text-[18px] font-medium tracking-[0.08em] uppercase block text-cream">
+                QUEEN STORE
+              </span>
+              <span className="text-[9px] font-medium text-ember tracking-[0.25em] uppercase mt-1 block">
+                Atelier Botânico
               </span>
             </div>
-            <p className="text-white/60 text-sm leading-relaxed max-w-sm">
-              Produtos artesanais de beleza, feitos com amor e ingredientes
-              naturais selecionados para a rainha que você é.
+            <p className="text-cream/60 text-[14px] leading-relaxed max-w-xs font-normal">
+              Cosméticos artesanais e botânicos desenvolvidos em pequenos lotes
+              manuais para uma experiência diária de restauração.
             </p>
           </div>
 
-          {/* LINKS RÁPIDOS */}
+          {/* NAVEGAÇÃO ESTRUTURAL */}
           <div>
-            <p className="font-bold text-xs uppercase tracking-widest mb-4 text-white/50">
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] mb-4 text-cream/40">
               Navegação
             </p>
             <div className="flex flex-col gap-2.5">
               <a
                 href="/#produtos"
-                className="text-white/70 hover:text-white text-sm transition"
+                className="text-[12px] uppercase font-medium text-cream/70 hover:text-cream transition-colors"
               >
-                Produtos
+                Coleção
               </a>
               <a
                 href="/#avaliacoes"
-                className="text-white/70 hover:text-white text-sm transition"
+                className="text-[12px] uppercase font-medium text-cream/70 hover:text-cream transition-colors"
               >
                 Depoimentos
               </a>
               <a
                 href="/#contato"
-                className="text-white/70 hover:text-white text-sm transition"
+                className="text-[12px] uppercase font-medium text-cream/70 hover:text-cream transition-colors"
               >
-                Fale Conosco
+                Atendimento
               </a>
               <Link
                 to="/privacidade"
-                className="text-white/70 hover:text-white text-sm transition"
+                className="text-[12px] uppercase font-medium text-cream/70 hover:text-cream transition-colors"
               >
-                Política de Privacidade
+                Privacidade
               </Link>
               <Link
                 to="/termos"
-                className="text-white/70 hover:text-white text-sm transition"
+                className="text-[12px] uppercase font-medium text-cream/70 hover:text-cream transition-colors"
               >
-                Termos de Uso
+                Termos
               </Link>
             </div>
           </div>
 
-          {/* CONTATO & WHATSAPP */}
+          {/* CANAIS DIRETOS */}
           <div>
-            <p className="font-bold text-xs uppercase tracking-widest mb-4 text-white/50">
-              Atendimento
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] mb-4 text-cream/40">
+              Canais Diretos
             </p>
-            <div className="flex flex-col gap-2.5 text-sm text-white/70">
-              <p>Segunda a Sábado: 09h às 18h</p>
+            <div className="flex flex-col gap-2.5 text-[12px] font-medium uppercase text-cream/70">
+              <p className="text-cream/50">Segunda a Sábado · 09h às 18h</p>
               <a
                 href="mailto:contato@queenstore.store"
-                className="hover:text-white transition"
+                className="hover:text-cream transition-colors lowercase"
               >
                 contato@queenstore.store
               </a>
@@ -80,7 +82,7 @@ export default function Footer() {
                 href="https://wa.me/5531972552077"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-pink-400 hover:text-pink-300 font-semibold transition"
+                className="inline-flex items-center gap-1.5 text-ember hover:text-cream transition-colors mt-2"
               >
                 (31) 97255-2077 (WhatsApp) →
               </a>
@@ -88,12 +90,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left">
-          <p className="text-white/40 text-xs">
+        {/* NOTA DE RODAPÉ / COMPLIANCE MICRO-TYPE */}
+        <div className="border-t border-dashed border-cork-border pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+          <p className="text-cream/40 text-[10px] font-legal uppercase tracking-wider">
             © 2026 Queen Store. Todos os direitos reservados.
           </p>
-          <p className="text-white/40 text-xs">
-            Feito com 💜 para todas as rainhas
+          <p className="text-cream/40 text-[10px] font-legal uppercase tracking-wider">
+            Belo Horizonte · Minas Gerais
           </p>
         </div>
       </div>

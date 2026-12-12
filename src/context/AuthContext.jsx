@@ -18,19 +18,26 @@ export const AuthProvider = ({ children }) => {
 
   const logout = useCallback(() => {
     localStorage.removeItem("queen_token");
+    localStorage.removeItem("queen_cliente");
     delete axios.defaults.headers.common["Authorization"];
     setCliente(null);
-    // navigate('/') → removido daqui, quem chama logout já redireciona
-  }, []); // ← sem dependência de navigate aqui (já que não redireciona mais)
+  }, []);
 
   useEffect(() => {
     const token = localStorage.getItem("queen_token");
+    const savedCliente = localStorage.getItem("queen_cliente");
     if (token) {
       try {
         const decoded = jwtDecode(token);
         if (decoded.exp * 1000 > Date.now()) {
           axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-          setCliente({ clienteId: decoded.clienteId });
+          const parsed = savedCliente ? JSON.parse(savedCliente) : {};
+          setCliente({
+            ...parsed,
+            id: parsed.id || decoded.clienteId,
+            clienteId: decoded.clienteId,
+            is_admin: Boolean(parsed.is_admin ?? decoded.is_admin),
+          });
         } else {
           logout();
         }
@@ -39,13 +46,15 @@ export const AuthProvider = ({ children }) => {
       }
     }
     setLoading(false);
-  }, [logout]); // ← ADICIONE logout AQUI (resolve o warning)
+  }, [logout]);
 
   const login = useCallback((token, clienteData) => {
     localStorage.setItem("queen_token", token);
+    if (clienteData) {
+      localStorage.setItem("queen_cliente", JSON.stringify(clienteData));
+    }
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     setCliente(clienteData);
-    // quem chama login faz o navigate
   }, []);
 
   return (

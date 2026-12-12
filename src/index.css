@@ -1,8 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --color-canvas: #031933;
+  --color-surface: #0b2b52;
+  --color-cork-border: #184173;
+  --color-steel: #3b699e;
+  --color-cream: #ffedd7;
+  --color-ember: #d49b42;
+}
 
 @layer base {
   * {
@@ -11,18 +20,47 @@
 
   html {
     scroll-behavior: smooth;
+    background-color: var(--color-canvas);
   }
 
   body {
-    @apply bg-white text-gray-900 antialiased selection:bg-pink-100 selection:text-[#0F1B3F];
-    font-family: "Plus Jakarta Sans", Roboto, sans-serif;
+    @apply bg-canvas text-cream antialiased selection:bg-surface selection:text-cream;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
   }
 }
 
-/* Animações e utilitários personalizados */
+/* Utilitários editoriais do estilo ORYZO */
+@layer utilities {
+  .dashed-divider {
+    border-top: 1px dashed var(--color-cork-border);
+  }
+
+  .text-display {
+    font-size: 51px;
+    line-height: 0.9;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .text-heading {
+    font-size: 41px;
+    line-height: 0.9;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .text-editorial-body {
+    font-size: 29px;
+    line-height: 1.26;
+    font-weight: 400;
+  }
+}
+
+/* Animações preservadas */
 @keyframes floating {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0);
   }
   50% {
@@ -45,46 +83,4 @@
 
 .animate-spin-slow {
   animation: spin-slow 4s linear infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-.animate-shimmer {
-  animation: shimmer 5s ease-in-out infinite;
-}
-
-@keyframes shine {
-  0% {
-    transform: translateX(-150%);
-  }
-  100% {
-    transform: translateX(150%);
-  }
-}
-
-.animate-shine {
-  animation: shine 5s ease-in-out infinite 0.8s;
-}
-
-@keyframes loading-bar {
-  0% {
-    width: 0%;
-  }
-  50% {
-    width: 70%;
-  }
-  100% {
-    width: 100%;
-  }
-}
-
-.animate-loading-bar {
-  animation: loading-bar 2.5s ease-in-out infinite;
 }

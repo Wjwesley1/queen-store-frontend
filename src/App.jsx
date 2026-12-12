@@ -11,21 +11,24 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 
-import Home from "./pages/Home";
-import Favoritos from "./pages/Favoritos";
-import Carrinho from "./pages/Carrinho";
-import ProdutoDetalhe from "./pages/ProdutoDetalhe";
-import Login from "./pages/Login";
-import MinhaConta from "./pages/MinhaConta";
-import VerifyAccount from "./pages/VerifyAccount";
-import Privacidade from "./pages/Privacidade";
-import Termos from "./pages/Termos";
+import Home from "./views/Home";
+import Favoritos from "./views/Favoritos";
+import Carrinho from "./views/Carrinho";
+import PagamentoRetorno from "./views/PagamentoRetorno";
+import ProdutoDetalhe from "./views/ProdutoDetalhe";
+import Login from "./views/Login";
+import ResetarSenha from "./views/ResetarSenha";
+import MinhaConta from "./views/MinhaConta";
+import VerifyAccount from "./views/VerifyAccount";
+import Privacidade from "./views/Privacidade";
+import Termos from "./views/Termos";
+import AdminRoute from "./components/auth/AdminRoute";
 
-import AdminLogin from "./pages/Admin/AdminLogin";
-import AdminDashboard from "./pages/Admin/AdminDashboard";
-import CadastrarProduto from "./pages/Admin/CadastrarProduto";
-import ControleEstoque from "./pages/Admin/ControleEstoque";
-import Pedidos from "./pages/Admin/Pedidos";
+import AdminLogin from "./views/Admin/AdminLogin";
+import AdminDashboard from "./views/Admin/AdminDashboard";
+import CadastrarProduto from "./views/Admin/CadastrarProduto";
+import ControleEstoque from "./views/Admin/ControleEstoque";
+import Pedidos from "./views/Admin/Pedidos";
 
 import { CarrinhoProvider } from "./context/CarrinhoContext";
 import { FavoritosProvider } from "./context/FavoritosContext";
@@ -53,34 +56,64 @@ function AppContent() {
   return (
     <FavoritosProvider>
       <CarrinhoProvider>
-        <div className="min-h-screen bg-white font-sans flex flex-col justify-between">
-          <div>
+        {/* Canvas escuro editorial #031933 com tipografia Cream */}
+        <div className="min-h-screen bg-canvas text-cream font-display selection:bg-surface selection:text-cream flex flex-col justify-between overflow-x-hidden antialiased">
+          <div className="flex-1 flex flex-col">
             <Header />
             <ScrollToHashElement />
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/favoritos" element={<Favoritos />} />
-              <Route path="/carrinho" element={<Carrinho />} />
-              <Route path="/produto/:id" element={<ProdutoDetalhe />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/minha-conta" element={<MinhaConta />} />
-              <Route path="/verify/:token" element={<VerifyAccount />} />
-              <Route path="/privacidade" element={<Privacidade />} />
-              <Route path="/termos" element={<Termos />} />
+            <main className="flex-1">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/favoritos" element={<Favoritos />} />
+                <Route path="/carrinho" element={<Carrinho />} />
+                <Route
+                  path="/pagamento/retorno"
+                  element={<PagamentoRetorno />}
+                />
+                <Route path="/produto/:id" element={<ProdutoDetalhe />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/resetar-senha" element={<ResetarSenha />} />
+                <Route path="/minha-conta" element={<MinhaConta />} />
+                <Route path="/verify/:token" element={<VerifyAccount />} />
+                <Route path="/privacidade" element={<Privacidade />} />
+                <Route path="/termos" element={<Termos />} />
 
-              <Route path="/admin" element={<AdminLogin />} />
-              <Route path="/admin/login" element={<AdminLogin />} />
-              <Route path="/admin/dashboard" element={<AdminDashboard />} />
-              <Route
-                path="/admin/cadastrar-produto"
-                element={<CadastrarProduto />}
-              />
-              <Route
-                path="/admin/controle-estoque"
-                element={<ControleEstoque />}
-              />
-              <Route path="/admin/pedidos" element={<Pedidos />} />
-            </Routes>
+                <Route path="/admin" element={<AdminLogin />} />
+                <Route path="/admin/login" element={<AdminLogin />} />
+                <Route
+                  path="/admin/dashboard"
+                  element={
+                    <AdminRoute>
+                      <AdminDashboard />
+                    </AdminRoute>
+                  }
+                />
+                <Route
+                  path="/admin/cadastrar-produto"
+                  element={
+                    <AdminRoute>
+                      <CadastrarProduto />
+                    </AdminRoute>
+                  }
+                />
+                <Route
+                  path="/admin/controle-estoque"
+                  element={
+                    <AdminRoute>
+                      <ControleEstoque />
+                    </AdminRoute>
+                  }
+                />
+                <Route
+                  path="/admin/pedidos"
+                  element={
+                    <AdminRoute>
+                      <Pedidos />
+                    </AdminRoute>
+                  }
+                />
+              </Routes>
+            </main>
           </div>
           <Footer />
         </div>
@@ -90,13 +123,16 @@ function AppContent() {
 }
 
 export default function App() {
-  const googleClientId = process.env.REACT_APP_GOOGLE_CLIENT_ID || "";
+  const googleClientId =
+    process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ||
+    process.env.REACT_APP_GOOGLE_CLIENT_ID ||
+    "876229664192-tl58jqe3348hbc06t27fv60fnr6c81f6.apps.googleusercontent.com";
 
   return (
     <GoogleOAuthProvider clientId={googleClientId}>
       <Router>
         <AppContent />
-        <SpeedInsights id={process.env.REACT_APP_SPEED_INSIGHTS_ID} />
+        <SpeedInsights />
       </Router>
     </GoogleOAuthProvider>
   );

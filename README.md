@@ -2,6 +2,17 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Pagamento via InfinityPay
+
+Configure estas variáveis no ambiente do servidor Next.js:
+
+- `INFINITEPAY_HANDLE`: identificador da conta InfinitePay da loja.
+- `NEXT_PUBLIC_SITE_URL`: URL pública da loja, usada como endereço de retorno do checkout.
+
+O pedido só é marcado como pago depois de a API confirmar o pagamento diretamente com a InfinitePay.
+
+A recuperação de senha envia o link pelo Brevo. Configure `BREVO_API_KEY` e `NEXT_PUBLIC_SITE_URL` no ambiente do servidor para habilitar o envio.
+
 ## Available Scripts
 
 In the project directory, you can run:
