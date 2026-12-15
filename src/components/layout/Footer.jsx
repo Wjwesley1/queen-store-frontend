@@ -39,12 +39,6 @@ export default function Footer() {
                 Coleção
               </a>
               <a
-                href="/#avaliacoes"
-                className="text-[12px] uppercase font-medium text-cream/70 hover:text-cream transition-colors"
-              >
-                Depoimentos
-              </a>
-              <a
                 href="/#contato"
                 className="text-[12px] uppercase font-medium text-cream/70 hover:text-cream transition-colors"
               >

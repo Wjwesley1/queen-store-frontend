@@ -165,57 +165,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DEPOIMENTOS */}
-      <section id="avaliacoes" className="py-24 px-6 border-t border-dashed border-cork-border bg-canvas">
-        <div className="container mx-auto max-w-6xl">
-          <div className="mb-14 text-center">
-            <span className="text-[11px] font-medium text-ember uppercase tracking-[0.2em] block mb-3">
-              Registros
-            </span>
-            <h2 className="text-heading font-medium leading-[0.9] text-cream">
-              Avaliações de Clientes
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {[
-              {
-                nome: "Ana Paula",
-                texto:
-                  "A geleia de banho é simplesmente incrível. Minha pele manteve hidratação o dia todo. Textura sem igual.",
-              },
-              {
-                nome: "Carla S.",
-                texto:
-                  "Aroma botânico autêntico e suave. Já estou no terceiro pedido e a qualidade segue irretocável.",
-              },
-              {
-                nome: "Fernanda M.",
-                texto:
-                  "Apresentação cuidadosa e sabonete com espuma rica e cremosa. Superou completamente as expectativas.",
-              },
-            ].map((av, i) => (
-              <div
-                key={i}
-                className="border border-dashed border-cork-border rounded-card p-8 flex flex-col justify-between bg-surface/20"
-              >
-                <p className="text-[15px] font-normal text-cream/80 leading-relaxed mb-8">
-                  "{av.texto}"
-                </p>
-                <div className="pt-4 border-t border-dashed border-cork-border flex items-center justify-between">
-                  <span className="text-[11px] font-medium uppercase tracking-wider text-cream">
-                    {av.nome}
-                  </span>
-                  <span className="text-[10px] font-legal text-ember uppercase">
-                    Verificado
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CONTATO / ATENDIMENTO */}
       <section id="contato" className="py-24 px-6 border-t border-dashed border-cork-border">
         <div className="container mx-auto max-w-3xl text-center">

@@ -1,18 +1,42 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
+import api from "../../services/api";
+import { useAuth } from "../../context/AuthContext";
 
 export default function AdminLogin() {
+  const { cliente, login, loading: authLoading } = useAuth();
+  const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
-  const [erro, setErro] = useState(false);
+  const [erro, setErro] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  if (!authLoading && cliente?.is_admin) {
+    return <Navigate to="/admin/dashboard" replace />;
+  }
+
+  const handleLogin = async (e) => {
     e.preventDefault();
-    if (senha === "queen2025") {
-      localStorage.setItem("admin-logado", "true");
+    setErro("");
+    setSubmitting(true);
+
+    try {
+      const res = await api.post("/api/auth/login", { email, senha });
+      const data = res.data;
+
+      if (!data.cliente?.is_admin) {
+        setErro("Esta conta não possui permissão de administrador.");
+        setSubmitting(false);
+        return;
+      }
+
+      login(data.token, data.cliente);
       navigate("/admin/dashboard");
-    } else {
-      setErro(true);
+    } catch (err) {
+      setErro(
+        err.response?.data?.erro || "E-mail ou senha incorretos."
+      );
+      setSubmitting(false);
     }
   };
 
@@ -26,26 +50,43 @@ export default function AdminLogin() {
           Queen Admin
         </h1>
         <p className="text-[12px] text-cream/50 font-normal mb-8">
-          Informe a chave de segurança para gerenciar o atelier.
+          Entre com sua conta de administrador para gerenciar o atelier.
         </p>
 
         {erro && (
           <div className="mb-6 border border-ember/50 bg-canvas text-ember text-[11px] font-legal uppercase tracking-wider py-2 px-3 rounded-card">
-            Chave de acesso incorreta
+            {erro}
           </div>
         )}
 
         <form onSubmit={handleLogin} className="space-y-6">
           <div>
             <label className="block text-[10px] font-medium uppercase tracking-widest text-cream/60 mb-2 text-left">
-              Chave de Acesso
+              E-mail
+            </label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setErro("");
+              }}
+              placeholder="admin@queenstore.store"
+              className="w-full bg-transparent border-b border-cork-border focus:border-cream text-cream text-[14px] py-2 outline-none rounded-none placeholder:text-cream/20"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-[10px] font-medium uppercase tracking-widest text-cream/60 mb-2 text-left">
+              Senha
             </label>
             <input
               type="password"
               value={senha}
               onChange={(e) => {
                 setSenha(e.target.value);
-                setErro(false);
+                setErro("");
               }}
               placeholder="••••••••"
               className="w-full bg-transparent border-b border-cork-border focus:border-cream text-cream text-[16px] py-2 text-center outline-none rounded-none placeholder:text-cream/20 tracking-widest"
@@ -55,9 +96,10 @@ export default function AdminLogin() {
 
           <button
             type="submit"
-            className="w-full py-4 rounded-pill bg-surface border border-cream text-cream text-[11px] font-medium uppercase tracking-wider hover:bg-cream hover:text-canvas transition-colors"
+            disabled={submitting}
+            className="w-full py-4 rounded-pill bg-surface border border-cream text-cream text-[11px] font-medium uppercase tracking-wider hover:bg-cream hover:text-canvas transition-colors disabled:opacity-40"
           >
-            Acessar Painel
+            {submitting ? "Verificando..." : "Acessar Painel"}
           </button>
         </form>
       </div>
